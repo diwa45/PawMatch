@@ -4,7 +4,7 @@
 
 SOEN 287 — Web Programming, Concordia University, Fall 2026
 
-Team: Sandra Maalaoui and Ouadii Ouassini
+Author: Ouadii Ouassini (individual project)
 
 ## What it does
 
@@ -81,6 +81,6 @@ The free hosting instance does not provide persistent disk storage: accounts and
 - AKC Labrador: https://www.akc.org/dog-breeds/labrador-retriever/
 - AKC Golden Retriever: https://www.akc.org/dog-breeds/golden-retriever/
 
-The numerical traits and weights are provisional team-review estimates, not validated or official AKC scores. Review each breed against reliable sources before public use. The original stylized illustrations are not photos or precise breed-identification images. Individual dogs differ; scores are not probabilities, veterinary guidance, or adoption guarantees. No real shelter integration, payment, email verification, password recovery or AI recommendation service is included. One active session per account, one server process, small-scale JSON storage and no external security audit. Use fictional accounts for demos. Do not collect real user information without an appropriate privacy and retention plan.
+The numerical traits and weights are provisional estimates, not validated or official AKC scores. Review each breed against reliable sources before public use. The original stylized illustrations are not photos or precise breed-identification images. Individual dogs differ; scores are not probabilities, veterinary guidance, or adoption guarantees. No real shelter integration, payment, email verification, password recovery or AI recommendation service is included. One active session per account, one server process, small-scale JSON storage and no external security audit. Use fictional accounts for demos. Do not collect real user information without an appropriate privacy and retention plan.
 
-This project was developed with AI assistance permitted by the course; the team must review, test, modify, and be able to defend the code. Both students must make real contributions and Git commits under their own accounts. The AI collaboration record (`AI-COLLABORATION.md`) is provided separately in the supporting documentation archive.
+This project was developed with AI assistance permitted by the course; I am responsible for reviewing, testing, modifying, and defending the code. The AI collaboration record (`AI-COLLABORATION.md`) is provided separately in the supporting documentation archive.
