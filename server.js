@@ -113,7 +113,7 @@ function error(res, status, message) {
   json(res, status, { error: message });
 }
 async function body(req) {
-  if (!(req.headers["content-type"] || "").startsWith("application/json"))
+  if (!((req.headers["content-type"] || "").split(";")[0].trim().toLowerCase() === "application/json"))
     throw Object.assign(new Error("Send JSON data."), { status: 415 });
   if (Number(req.headers["content-length"]) > 16384) {
     req.resume();
