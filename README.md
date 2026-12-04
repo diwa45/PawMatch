@@ -46,7 +46,7 @@ matching.js              JSON data on disk
 - `matching.js`: question definitions and deterministic weighted scoring.
 - `data/breeds.json`: 20 simplified breed records. `data/users.json` is generated when the server starts and is private.
 - `tests/app.test.js`: automated API and security checks using Node's built-in test runner.
-- `docs/`: deployment guide, milestone demo, test checklist and AI collaboration record.
+- Supporting documentation (deployment guide, milestone demo, test checklist, test results and AI collaboration record) is provided separately in `PawMatch_Presentation_Documents.zip`, not in this source-code repository.
 
 The proposed Node.js/JWT architecture is retained. This version uses the native `node:http` module instead of Express and `node:crypto` scrypt instead of bcrypt so it can run without external packages. JWTs use HS256, a fixed algorithm, signature and expiry checks, and a server-side session identifier that is rotated on login and revoked on logout. For a public production product, prefer a maintained authentication library and a more thoroughly reviewed security design.
 
@@ -67,7 +67,12 @@ Passwords are salted and hashed with scrypt. JWTs are stored in an HttpOnly, Sam
 
 ## Deploy
 
-Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) to publish to GitHub and deploy over HTTPS with persistent file storage. The ZIP is not an online deployment. A real public URL must be created and verified by the team before the milestone.
+- Source code: https://github.com/diwa45/PawMatch
+- Public deployment: https://pawmatch-vo0m.onrender.com
+
+PawMatch was deployed on Render as a Node.js web service. To reproduce the deployment, connect the GitHub repository, use `npm install` as the build command and `npm start` as the start command, and configure `NODE_ENV=production` and a privately generated `JWT_SECRET` of at least 32 characters in the hosting environment. Render provides the `PORT` variable. Never commit the secret.
+
+The free hosting instance does not provide persistent disk storage: accounts and saved breeds may be lost on service restarts or redeployments. For durable online storage, configure `DATA_DIR` to point to a persistent volume. The detailed deployment guide is provided separately as `DEPLOYMENT.md` in the supporting documentation archive.
 
 ## Sources and limitations
 
@@ -78,4 +83,4 @@ Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) to publish to GitHub and deploy 
 
 The numerical traits and weights are provisional team-review estimates, not validated or official AKC scores. Review each breed against reliable sources before public use. The original stylized illustrations are not photos or precise breed-identification images. Individual dogs differ; scores are not probabilities, veterinary guidance, or adoption guarantees. No real shelter integration, payment, email verification, password recovery or AI recommendation service is included. One active session per account, one server process, small-scale JSON storage and no external security audit. Use fictional accounts for demos. Do not collect real user information without an appropriate privacy and retention plan.
 
-This project was developed with AI assistance permitted by the course; the team must review, test, modify, and be able to defend the code. Both students must make real contributions and Git commits under their own accounts. See `docs/AI-COLLABORATION.md`.
+This project was developed with AI assistance permitted by the course; the team must review, test, modify, and be able to defend the code. Both students must make real contributions and Git commits under their own accounts. The AI collaboration record (`AI-COLLABORATION.md`) is provided separately in the supporting documentation archive.
