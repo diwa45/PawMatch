@@ -63,8 +63,20 @@ function error(res,status,message) { json(res,status,{error:message}); }
 async function body(req) {
   if (!(req.headers['content-type']||'').startsWith('application/json')) throw Object.assign(new Error('Send JSON data.'),{status:415});
   if (Number(req.headers['content-length']) > 16384) { req.resume(); throw Object.assign(new Error('Request too large.'),{status:413}); }
-  let text='';
-  for await(const chunk of req) { text+=chunk; if(Buffer.byteLength(text)>16384) throw Object.assign(new Error('Request too large.'),{status:413}); }
+  const chunks = [];
+  let size = 0;
+
+  for await (const chunk of req) {
+    size += chunk.length;
+
+    if (size > 16384) {
+      throw Object.assign(new Error('Request too large.'), { status: 413 });
+    }
+
+    chunks.push(chunk);
+  }
+
+  const text = Buffer.concat(chunks).toString('utf8');
   try { const obj=JSON.parse(text); if(!obj || Array.isArray(obj) || typeof obj!=='object') throw Error(); return obj; } catch { throw Object.assign(new Error('Invalid JSON object.'),{status:400}); }
 }
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
