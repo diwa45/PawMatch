@@ -61,3 +61,29 @@ test('preserves UTF-8 characters split across HTTP chunks', async () => {
   assert.equal(result.status, 201);
   assert.equal(result.data.name, name);
 });
+
+test('validates JSON content types correctly', async () => {
+  const sendRequest = (contentType) => fetch(base + '/api/match', {
+    method: 'POST',
+    headers: {
+      'Content-Type': contentType,
+      'X-PawMatch-Request': '1'
+    },
+    body: JSON.stringify({})
+  });
+
+  const invalid = await sendRequest('application/json-invalid');
+  assert.equal(invalid.status, 415);
+
+  const html = await sendRequest('text/html');
+  assert.equal(html.status, 415);
+
+  const valid = await sendRequest('application/json');
+  assert.equal(valid.status, 400);
+
+  const charset = await sendRequest('application/json; charset=utf-8');
+  assert.equal(charset.status, 400);
+
+  const uppercase = await sendRequest('Application/JSON');
+  assert.equal(uppercase.status, 400);
+});
